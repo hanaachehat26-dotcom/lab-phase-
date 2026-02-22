@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassGen Pro - Générateur de Mots de Passe Intelligents</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0c1f;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animation de fond */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff3366, #ff6b3d);
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s infinite;
+        }
+
+        .circle:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .circle:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            background: linear-gradient(45deg, #4158D0, #C850C0);
+            animation-delay: -5s;
+        }
+
+        .circle:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(-50px, -20px) scale(1.05); }
+        }
+
+        /* Conteneur principal */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Section gauche - Formulaire */
+        .left-section {
+            padding-right: 30px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff3366;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #b0b0b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            font-size: 18px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff3366;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 4px rgba(255, 51, 102, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Options de génération */
+        .options {
+            margin: 30px 0;
+        }
+
+        .options-title {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #ff3366;
+            cursor: pointer;
+        }
+
+        .option-item label {
+            color: #d0d0d0;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Bouton principal */
+        .generate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ff3366, #ff6b3d);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -10px rgba(255, 51, 102, 0.5);
+        }
+
+        /* Section droite - Résultats */
+        .right-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .results-title {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .results-count {
+            color: #ff3366;
+            font-weight: 600;
+            background: rgba(255, 51, 102, 0.2);
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 14px;
+        }
+
+        /* Cartes de mots de passe */
+        .passwords-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .passwords-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .passwords-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .passwords-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 51, 102, 0.5);
+            border-radius: 10px;
+        }
+
+        .password-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .password-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 51, 102, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .password-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .password-type {
+            color: #ff3366;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .password-strength {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .strength-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #28a745;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .strength-dot.medium {
+            background: #ffc107;
+        }
+
+        .strength-dot.weak {
+            background: #dc3545;
+        }
+
+        .password-value {
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 15px;
+            word-break: break-all;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            letter-spacing: 1px;
+        }
+
+        .password-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .password-info {
+            color: #a0a0a0;
+            font-size: 13px;
+        }
+
+        .copy-card-btn {
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            color: #ff3366;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-card-btn:hover {
+            background: #ff3366;
+            color: white;
+            border-color: #ff3366;
+        }
+
+        /* Messages */
+        .error-message, .success-message {
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 20px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .error-message {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #ff6b6b;
+        }
+
+        .success-message {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #28a745;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .left-section {
+                padding-right: 0;
+                border-right: none;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="container">
+        <div class="left-section">
+            <span class="badge">✨ Générateur Intelligent</span>
+            <h1>Créez des mots de passe logiques et sécurisés</h1>
+            <p class="subtitle">Basés sur vos informations personnelles, générez des mots de passe uniques, faciles à retenir mais impossibles à deviner.</p>
+
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label>👤 Prénom</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="prenom" placeholder="Votre prénom" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Nom</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📝</span>
+                        <input type="text" id="nom" placeholder="Votre nom" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>🎂 Date de naissance</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🎂</span>
+                        <input type="date" id="dateNaissance" required>
+                    </div>
+                </div>
+
+                <div class="options">
+                    <div class="options-title">Options de génération</div>
+                    <div class="options-grid">
+                        <div class="option-item">
+                            <input type="checkbox" id="inclureChiffres" checked>
+                            <label for="inclureChiffres">Inclure des chiffres</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="inclureSymboles" checked>
+                            <label for="inclureSymboles">Inclure des symboles</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="majuscules" checked>
+                            <label for="majuscules">Majuscules aléatoires</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="formatDate" checked>
+                            <label for="formatDate">Formater la date</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn" onclick="genererMotsDePasse()">
+                    🔐 Générer des mots de passe
+                </button>
+            </form>
+
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+        </div>
+
+        <div class="right-section">
+            <div class="results-header">
+                <div class="results-title">Mots de passe générés</div>
+                <div class="results-count" id="passwordCount">0</div>
+            </div>
+
+            <div class="passwords-container" id="passwordsContainer">
+                <!-- Les mots de passe seront insérés ici dynamiquement -->
+            </div>
+
+            <div style="text-align: center; color: #a0a0a0; font-size: 13px; padding: 20px;">
+                ⚡ Mots de passe logiques basés sur vos informations
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour formater la date
+        function formaterDate(dateString) {
+            const date = new Date(dateString);
+            const jour = date.getDate().toString().padStart(2, '0');
+            const mois = (date.getMonth() + 1).toString().padStart(2, '0');
+            const annee = date.getFullYear();
+            return { jour, mois, annee };
+        }
+
+        // Fonction pour évaluer la force du mot de passe
+        function evaluerForce(motDePasse) {
+            let score = 0;
+            
+            if (motDePasse.length >= 12) score += 3;
+            else if (motDePasse.length >= 10) score += 2;
+            else if (motDePasse.length >= 8) score += 1;
+            
+            if (/[a-z]/.test(motDePasse)) score += 1;
+            if (/[A-Z]/.test(motDePasse)) score += 1;
+            if (/[0-9]/.test(motDePasse)) score += 1;
+            if (/[^a-zA-Z0-9]/.test(motDePasse)) score += 1;
+            
+            if (score >= 6) return { level: 'Fort', class: 'strong', color: '#28a745' };
+            if (score >= 4) return { level: 'Moyen', class: 'medium', color: '#ffc107' };
+            return { level: 'Faible', class: 'weak', color: '#dc3545' };
+        }
+
+        // Fonction principale pour générer les mots de passe
+        function genererMotsDePasse() {
+            const prenom = document.getElementById('prenom').value.trim();
+            const nom = document.getElementById('nom').value.trim();
+            const dateNaissance = document.getElementById('dateNaissance').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (!prenom || !nom || !dateNaissance) {
+                errorMessage.style.display = 'block';
+                errorMessage.textContent = '❌ Veuillez remplir tous les champs';
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                }, 3000);
+                return;
+            }
+            
+            errorMessage.style.display = 'none';
+            
+            const { jour, mois, annee } = formaterDate(dateNaissance);
+            const options = {
+                chiffres: document.getElementById('inclureChiffres').checked,
+                symboles: document.getElementById('inclureSymboles').checked,
+                majuscules: document.getElementById('majuscules').checked,
+                formatDate: document.getElementById('formatDate').checked
+            };
+            
+            // Nettoyer les entrées
+            const prenomClean = prenom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const nomClean = nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            
+            // Générer différents types de mots de passe logiques
+            const motsDePasse = [];
+            
+            // 1. Combinaison nom + prénom + année
+            let mdp1 = prenomClean + nomClean + annee;
+            if (options.majuscules) {
+                mdp1 = mdp1.charAt(0).toUpperCase() + mdp1.slice(1);
+            }
+            motsDePasse.push({ value: mdp1, type: 'Classique' });
+            
+            // 2. Format avec date complète
+            let mdp2 = prenomClean + jour + mois + annee.toString().slice(-2);
+            if (options.symboles) mdp2 += '@';
+            motsDePasse.push({ value: mdp2, type: 'Date complète' });
+            
+            // 3. Inversé avec symboles
+            let mdp3 = nomClean.toUpperCase() + prenomClean + mois;
+            if (options.symboles) mdp3 = '!' + mdp3 + '#';
+            motsDePasse.push({ value: mdp3, type: 'Inversé' });
+            
+            // 4. Avec chiffres aléatoires
+            let mdp4 = prenomClean + annee;
+            if (options.chiffres) mdp4 += Math.floor(Math.random() * 100);
+            motsDePasse.push({ value: mdp4, type: 'Aléatoire' });
+            
+            // 5. Format spécial
+            let mdp5 = nomClean.slice(0,3) + prenomClean.slice(0,3) + jour + mois;
+            if (options.majuscules) {
+                mdp5 = mdp5.split('').map(c => Math.random() > 0.5 ? c.toUpperCase() : c).join('');
+            }
+            motsDePasse.push({ value: mdp5, type: 'Compact' });
+            
+            // 6. Avec symboles multiples
+            let mdp6 = prenomClean + '@' + annee + '#' + nomClean;
+            motsDePasse.push({ value: mdp6, type: 'Sécurisé' });
+            
+            // Afficher les mots de passe
+            afficherMotsDePasse(motsDePasse);
+            document.getElementById('passwordCount').textContent = motsDePasse.length;
+        }
+
+        // Fonction pour afficher les mots de passe
+        function afficherMotsDePasse(motsDePasse) {
+            const container = document.getElementById('passwordsContainer');
+            container.innerHTML = '';
+            
+            motsDePasse.forEach((mdp, index) => {
+                const force = evaluerForce(mdp.value);
+                
+                const card = document.createElement('div');
+                card.className = 'password-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="password-header">
+                        <span class="password-type">${mdp.type}</span>
+                        <div class="password-strength">
+                            <span style="color: ${force.color}; font-size: 12px; font-weight: 600;">${force.level}</span>
+                            <div class="strength-dot ${force.class}" style="background: ${force.color}; box-shadow: 0 0 10px ${force.color};"></div>
+                        </div>
+                    </div>
+                    <div class="password-value">${mdp.value}</div>
+                    <div class="password-footer">
+                        <span class="password-info">${mdp.value.length} caractères</span>
+                        <button class="copy-card-btn" onclick="copierMotDePasse('${mdp.value}', this)">
+                            <span>📋</span> Copier
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Fonction pour copier un mot de passe
+        function copierMotDePasse(motDePasse, btn) {
+            navigator.clipboard.writeText(motDePasse).then(() => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span>✅</span> Copié !';
+                btn.style.background = '#28a745';
+                btn.style.color = 'white';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'rgba(255, 51, 102, 0.1)';
+                    btn.style.color = '#ff3366';
+                }, 2000);
+                
+                const successMessage = document.getElementById('successMessage');
+                successMessage.style.display = 'block';
+                successMessage.textContent = '✅ Mot de passe copié dans le presse-papiers !';
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 2000);
+            });
+        }
+
+        // Validation de la date
+        document.getElementById('dateNaissance').addEventListener('change', function() {
+            const dateSelectionnee = new Date(this.value);
+            const dateActuelle = new Date();
+            
+            if (dateSelectionnee > dateActuelle) {
+                const errorMessage = document.getElementById('errorMessage');
+                errorMessage.style.display = 'block';
+                errorMessage.textContent = '❌ La date de naissance ne peut pas être dans le futur';
+                this.value = '';
+                
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        // Animation d'entrée
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.8s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
