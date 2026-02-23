@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassGen Pro - Générateur</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particules animées en fond -->
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🔐</span>
+                <span>YOUR PASSWORD</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="generator.html" class="nav-link active">Générateur</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Générateur -->
+    <div class="page active">
+        <div class="container">
+            <div class="generator-header">
+                <h2>Générateur de mot de passe</h2>
+                <p>Remplissez vos informations pour générer un mot de passe sécurisé</p>
+            </div>
+
+            <div class="generator-grid">
+                <!-- Formulaire -->
+                <div class="form-card">
+                    <div class="form-group">
+                        <label for="prenom">
+                            <span class="label-icon">👤</span>
+                            Prénom
+                        </label>
+                        <input type="text" id="prenom" placeholder="Entrez votre prénom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nom">
+                            <span class="label-icon">📝</span>
+                            Nom
+                        </label>
+                        <input type="text" id="nom" placeholder="Entrez votre nom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateNaissance">
+                            <span class="label-icon">🎂</span>
+                            Date de naissance
+                        </label>
+                        <input type="date" id="dateNaissance" required>
+                    </div>
+
+                    <button class="generate-btn" onclick="genererMotDePasse()">
+                        <span class="btn-icon">⚡</span>
+                        Générer un mot de passe
+                    </button>
+                </div>
+
+                <!-- Résultats -->
+                <div class="result-card" id="passwordContainer" style="display: none;">
+                    <div class="result-header">
+                        <h3>Votre mot de passe sécurisé</h3>
+                        <span class="password-length" id="passwordLength">0 caractères</span>
+                    </div>
+
+                    <div class="password-display" id="motDePasse">********</div>
+
+                    <div class="strength-container">
+                        <div class="strength-label">
+                            <span>Force du mot de passe</span>
+                            <span class="strength-value" id="strengthText">-</span>
+                        </div>
+                        <div class="strength-bar">
+                            <div class="strength-progress" id="strengthBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn copy-btn" onclick="copierMotDePasse()">
+                            <span class="btn-icon">📋</span>
+                            Copier
+                        </button>
+                        <button class="action-btn regenerate-btn" onclick="genererMotDePasse()">
+                            <span class="btn-icon">🔄</span>
+                            Regénérer
+                        </button>
+                    </div>
+
+                    <div class="success-message" id="successMessage">
+                        ✓ Mot de passe copié dans le presse-papiers !
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message d'erreur -->
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
